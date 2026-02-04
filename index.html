@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday 🎉</title>
+
+  <!-- Canvas Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg1: #0f1020;
+      --bg2: #1a1b3a;
+      --accent1: #6ae3ff;
+      --accent2: #b388ff;
+      --accent3: #ff7ad9;
+      --text: #ffffff;
+      --muted: #c5c6f5;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, var(--bg2), var(--bg1));
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 1rem;
+    }
+
+    .container {
+      text-align: center;
+      padding: 2.5rem 2rem;
+      animation: fadeIn 1.2s ease forwards;
+      max-width: 720px;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      margin-bottom: 1rem;
+
+      color: #ffffff; /* fallback */
+      background: linear-gradient(
+        90deg,
+        var(--accent1),
+        var(--accent2),
+        var(--accent3)
+      );
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+
+      animation: gradientMove 6s linear infinite;
+    }
+
+    p {
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    button {
+      width: auto;
+      padding: 0.9rem 2.5rem;
+      border-radius: 999px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(90deg, var(--accent1), var(--accent2));
+      color: #000;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 40px rgba(106, 227, 255, 0.4);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes gradientMove {
+      0% {
+        filter: hue-rotate(0deg);
+      }
+      100% {
+        filter: hue-rotate(360deg);
+      }
+    }
+
+    /* Mobile optimization */
+    @media (max-width: 600px) {
+      .container {
+        padding: 2rem 1rem;
+      }
+
+      h1 {
+        font-size: clamp(2.2rem, 8vw, 3.2rem);
+        line-height: 1.2;
+      }
+
+      p {
+        font-size: 1rem;
+      }
+
+      button {
+        width: 100%;
+        max-width: 320px;
+        padding: 1rem;
+      }
+    }
+
+    /* Reduced motion support */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Happy Birthday 🎉</h1>
+    <p>
+      Bugün sadece sıradan bir gün değil.  
+      Yeni başlangıçlar, güzel anılar ve bol kahkahalar için<br></br> <strong>NİCE MUTLU YILLARA</strong> 🎂
+    </p>
+    <button onclick="celebrate()">Kutla 🎊</button>
+  </div>
+
+<script>
+  let isCelebrating = false;
+
+  function celebrate() {
+    if (isCelebrating) return; 
+
+    isCelebrating = true;
+
+    const isMobile = window.innerWidth < 600;
+    const duration = 3000;
+    const end = Date.now() + duration;
+
+    (function frame() {
+      confetti({
+        particleCount: isMobile ? 4 : 8,
+        angle: 60,
+        spread: 70,
+        origin: { x: 0 }
+      });
+
+      confetti({
+        particleCount: isMobile ? 4 : 8,
+        angle: 120,
+        spread: 70,
+        origin: { x: 1 }
+      });
+
+      if (Date.now() < end) {
+        requestAnimationFrame(frame);
+      } else {
+        isCelebrating = false; // kutlama bitti, tekrar basılabilir
+      }
+    })();
+  }
+
+  // Sayfa açılışında otomatik ama güvenli
+  setTimeout(celebrate, 800);
+</script>
+
+
+</body>
+</html>
